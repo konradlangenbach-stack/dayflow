@@ -5,19 +5,8 @@ const palette = {
   Lernen: ['#e9eee6','#a9b99f'], Gesundheit: ['#f4e9e2','#d5b39a'],
   Freizeit: ['#f0eee8','#c9bea6'], Sonstiges: ['#eef0ee','#b9c2bb']
 };
-let events = [
-  {time:'07:50',end:'13:05',title:'Schule',detail:'Unterricht',category:'Schule'},
-  {time:'13:30',end:'14:15',title:'Mittagessen & Pause',detail:'Zeit zum Auftanken',category:'Gesundheit'},
-  {time:'15:00',end:'15:45',title:'Lernen',detail:'Mathematik · Wiederholung',category:'Lernen'},
-  {time:'17:15',end:'19:00',title:'Basketballtraining',detail:'Training',category:'Basketball'}
-];
-let tasks = [
-  {title:'Matheaufgaben erledigen',priority:'Hoch',done:true},
-  {title:'Sporttasche vorbereiten',priority:'Mittel',done:false},
-  {title:'Trinkflasche auffüllen',priority:'Niedrig',done:true},
-  {title:'Tagesplanung für morgen',priority:'Mittel',done:false},
-  {title:'Zimmer aufräumen',priority:'Niedrig',done:false}
-];
+let events = [];
+let tasks = [];
 const pad = n => String(n).padStart(2,'0');
 function timeNow(){
   const d=new Date(); $('#clock').textContent=`${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -34,6 +23,8 @@ function timeNow(){
 }
 function renderSchedule(){
   const host=$('#schedule'); host.innerHTML='';
+  $('#eventStat').textContent=events.length;
+  if(!events.length){host.innerHTML='<div class="empty-state">Noch keine Termine. Füge deinen ersten Eintrag hinzu oder verbinde später Google Kalender.</div>';return;}
   const sorted=[...events].sort((a,b)=>a.time.localeCompare(b.time));
   sorted.forEach(e=>{
     const [bg,accent]=palette[e.category]||palette.Sonstiges;
@@ -47,14 +38,14 @@ function renderTasks(){
   const done=tasks.filter(t=>t.done).length, pct=tasks.length?Math.round(done/tasks.length*100):0;
   $('#taskStat').textContent=`${done}/${tasks.length}`;$('#progressBar').style.width=pct+'%';$('#progressText').textContent=pct+'%';$('#navTaskCount').textContent=tasks.filter(t=>!t.done).length;
   const html=(t,i)=>`<label class="task-item ${t.done?'done':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${escapeHtml(t.title)}</span><small class="task-priority">${t.priority}</small></label>`;
-  $('#taskList').innerHTML=tasks.slice(0,4).map(html).join('');
-  $('#allTasks').innerHTML=tasks.map(html).join('');
+  $('#taskList').innerHTML=tasks.length?tasks.slice(0,4).map(html).join(''):'<div class="empty-state">Noch keine Aufgaben. Alles beginnt mit einem leeren Blatt.</div>';
+  $('#allTasks').innerHTML=tasks.length?tasks.map(html).join(''):'<div class="empty-state">Du hast noch keine Aufgaben eingetragen.</div>';
   $$('[data-task]').forEach(el=>el.addEventListener('change',()=>{tasks[+el.dataset.task].done=el.checked;renderTasks();}));
 }
 function renderWeek(){
  const days=['MO','DI','MI','DO','FR','SA','SO'];
- const content=[['Schule','Training'],['Schule','Lernen'],['Schule','Training'],['Schule'],['Schule','Training'],['Spiel'],['Erholung']];
- $('#weekGrid').innerHTML=days.map((d,i)=>`<div class="day-column"><b>${d}</b><small>${i+15}. Dez.</small>${content[i].map(x=>`<div class="week-event">${x}</div>`).join('')}</div>`).join('');
+ const now=new Date(); const monday=new Date(now); monday.setDate(now.getDate()-((now.getDay()+6)%7));
+ $('#weekGrid').innerHTML=days.map((d,i)=>{const date=new Date(monday);date.setDate(monday.getDate()+i);return `<div class="day-column"><b>${d}</b><small>${date.getDate()}. ${date.toLocaleDateString('de-DE',{month:'short'})}</small><div class="week-empty">Keine Einträge</div></div>`;}).join('');
 }
 function showView(name){
  $$('.view').forEach(v=>v.classList.remove('active'));$('#'+name+'View').classList.add('active');
