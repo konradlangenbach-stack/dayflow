@@ -44,7 +44,7 @@ function renderSchedule(){
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderTasks(){
-  const done=tasks.filter(t=>t.done).length, pct=Math.round(done/tasks.length*100)||0;
+  const done=tasks.filter(t=>t.done).length, pct=tasks.length?Math.round(done/tasks.length*100):0;
   $('#taskStat').textContent=`${done}/${tasks.length}`;$('#progressBar').style.width=pct+'%';$('#progressText').textContent=pct+'%';$('#navTaskCount').textContent=tasks.filter(t=>!t.done).length;
   const html=(t,i)=>`<label class="task-item ${t.done?'done':''}"><input type="checkbox" data-task="${i}" ${t.done?'checked':''}><span>${escapeHtml(t.title)}</span><small class="task-priority">${t.priority}</small></label>`;
   $('#taskList').innerHTML=tasks.slice(0,4).map(html).join('');
