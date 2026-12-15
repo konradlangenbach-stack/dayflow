@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f8f6" />
+  <title>DAYFLOW — Dein Tag im Überblick</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="DAYFLOW Startseite"><span class="brand-mark">d</span><span>dayflow</span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="today"><span>◷</span> Heute</button>
+        <button class="nav-item" data-view="week"><span>▦</span> Woche</button>
+        <button class="nav-item" data-view="tasks"><span>☷</span> Aufgaben <span class="nav-count" id="navTaskCount">3</span></button>
+        <button class="nav-item" data-view="goals"><span>◎</span> Ziele</button>
+        <button class="nav-item" data-view="notes"><span>▤</span> Notizen</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-profile"><div class="avatar">D</div><div><strong>Dein Workspace</strong><small>Persönlicher Planer</small></div><span class="dots">···</span></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">PERSÖNLICHER WORKSPACE <span>/</span> <b id="crumbCurrent">HEUTE</b></div>
+        <div class="top-actions"><span class="live-dot"></span><span id="clock">--:--</span><button class="icon-button" title="Einstellungen" aria-label="Einstellungen">⚙</button><div class="avatar small">D</div></div>
+      </header>
+      <section class="view active" id="todayView">
+        <div class="hero"><div><div class="eyebrow" id="todayDate">DEIN TAGESÜBERBLICK</div><h1 id="greeting">Guten Tag.</h1><p>Ein klarer Kopf beginnt mit einem klaren Plan.</p></div><div class="hero-date"><span id="heroDay">15</span><div><b id="heroMonth">DEZEMBER</b><small id="heroWeekday">DIENSTAG</small></div></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon peach">◷</span><div><small>Geplante Termine</small><strong id="eventStat">4</strong></div><span class="stat-foot">heute</span></article>
+          <article class="stat-card"><span class="stat-icon sage">✓</span><div><small>Aufgaben erledigt</small><strong id="taskStat">2/5</strong></div><span class="stat-foot">Fortschritt</span></article>
+          <article class="stat-card"><span class="stat-icon lilac">✧</span><div><small>Freie Zeit</small><strong>2 h 15</strong></div><span class="stat-foot">geschätzt</span></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel schedule-panel"><div class="panel-heading"><div><div class="eyebrow">DEIN ZEITPLAN</div><h2>Tagesablauf</h2></div><div class="panel-actions"><span class="today-pill">Heute</span><button class="add-button" id="addEventBtn">＋ Eintrag</button></div></div><div class="schedule" id="schedule"></div></section>
+          <aside class="right-column">
+            <section class="panel tasks-panel"><div class="panel-heading"><div><div class="eyebrow">KLEINE SCHRITTE</div><h2>Meine Aufgaben</h2></div><button class="plain-plus" id="addTaskBtn" aria-label="Aufgabe hinzufügen">＋</button></div><div class="progress-row"><div class="progress-track"><div id="progressBar"></div></div><span id="progressText">40%</span></div><div id="taskList" class="task-list"></div><button class="text-link" data-goto="tasks">Alle Aufgaben ansehen <span>→</span></button></section>
+            <section class="quote-card"><span class="quote-mark">“</span><p>Consistency creates<br>clarity.</p><small>DEIN FOKUS FÜR HEUTE</small></section>
+          </aside>
+        </div>
+      </section>
+      <section class="view" id="weekView"><div class="page-heading"><div class="eyebrow">VORAUSSCHAUEN</div><h1>Deine Woche</h1><p>Behalte Termine und freie Zeit im Blick.</p></div><div class="panel"><div class="panel-heading"><h2>Wochenübersicht</h2><span class="today-pill">Beispielwoche</span></div><div class="week-grid" id="weekGrid"></div></div></section>
+      <section class="view" id="tasksView"><div class="page-heading"><div class="eyebrow">ALLES AN EINEM ORT</div><h1>Aufgaben</h1><p>Gedanken festhalten. Prioritäten setzen. Erledigen.</p></div><div class="panel"><div class="panel-heading"><h2>Deine Liste</h2><button class="add-button" id="addTaskBtn2">＋ Aufgabe</button></div><div id="allTasks" class="all-tasks"></div></div></section>
+      <section class="view" id="goalsView"><div class="page-heading"><div class="eyebrow">KONTINUITÄT STATT PERFEKTION</div><h1>Ziele & Routinen</h1><p>Kleine Gewohnheiten machen den Unterschied.</p></div><div class="goal-grid"><article class="panel goal-card"><span class="stat-icon sage">◎</span><h2>Wochenschwerpunkt</h2><p>Mit Ruhe und Fokus durch die Woche gehen.</p><div class="goal-progress"><span style="width:65%"></span></div><small>3 von 5 Schritten</small></article><article class="panel goal-card"><span class="stat-icon lilac">✧</span><h2>Routine-Check</h2><p>Deine täglichen Basics im Blick behalten.</p><div class="routine"><span>☑</span> Tagesplanung <span>☐</span> Lesen <span>☐</span> Reflexion</div></article></div></section>
+      <section class="view" id="notesView"><div class="page-heading"><div class="eyebrow">GEDANKENABLAGE</div><h1>Notizen</h1><p>Platz für Ideen, Gedanken und spontane Einfälle.</p></div><div class="panel notes-panel"><textarea id="notes" placeholder="Schreib alles auf, was dir durch den Kopf geht …"></textarea><div class="save-note">Wird automatisch auf diesem Gerät gespeichert</div></div></section>
+    </main>
+  </div>
+  <dialog id="eventDialog" class="modal"><form method="dialog" id="eventForm"><div class="modal-head"><div><div class="eyebrow">NEUER ZEITBLOCK</div><h2>Eintrag erstellen</h2></div><button class="close" value="cancel" aria-label="Schließen">×</button></div><label>Titel<input id="eventTitle" required placeholder="z. B. Basketballtraining"></label><div class="form-row"><label>Start<input id="eventStart" type="time" value="16:00" required></label><label>Ende<input id="eventEnd" type="time" value="17:30" required></label></div><label>Kategorie<select id="eventCategory"><option>Schule</option><option>Basketball</option><option>Lernen</option><option>Gesundheit</option><option>Freizeit</option><option>Sonstiges</option></select></label><button class="primary-button" id="saveEvent" value="default">Eintrag speichern</button></form></dialog>
+  <dialog id="taskDialog" class="modal"><form method="dialog" id="taskForm"><div class="modal-head"><div><div class="eyebrow">NEUE AUFGABE</div><h2>Was steht an?</h2></div><button class="close" value="cancel" aria-label="Schließen">×</button></div><label>Aufgabe<input id="taskTitle" required placeholder="z. B. Mathe wiederholen"></label><label>Priorität<select id="taskPriority"><option>Mittel</option><option>Hoch</option><option>Niedrig</option></select></label><button class="primary-button" id="saveTask" value="default">Aufgabe hinzufügen</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
