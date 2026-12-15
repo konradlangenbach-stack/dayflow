@@ -1,0 +1,10 @@
+{
+  "name": "DAYFLOW",
+  "short_name": "DAYFLOW",
+  "description": "Dein persönlicher Tagesplaner",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f6",
+  "theme_color": "#f7f8f6",
+  "icons": []
+}
